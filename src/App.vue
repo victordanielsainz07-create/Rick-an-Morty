@@ -1,26 +1,54 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div id="app">
+   <h1>Rick and Morty</h1>
+   <FilterByStatus />
+   <FilterByName />
+   <ListCharacters />
+  </div>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import ListCharacters from './components/ListCharacters.vue'
+import FilterByName from './components/FilterByName.vue'
+import FilterByStatus from './components/FilterByStatus.vue'
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
+    ListCharacters,
+    FilterByStatus,
+    FilterByName
   }
 }
 </script>
 
 <style lang="scss">
+:root {
+  --color-alive: #55cc44;
+  --color-dead: #d63d2e;
+  --color-default: #9e9e9e;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f5f5;
+}
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  h1 {
+    margin: 1rem 0;
+  }
+} 
+img {
+  width: 100%;
+  height: auto;
+} 
+h1 {
+  font-size: 2rem;
+  color: #333;
 }
 </style>
